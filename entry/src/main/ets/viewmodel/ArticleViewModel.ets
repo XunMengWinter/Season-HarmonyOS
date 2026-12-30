@@ -36,6 +36,7 @@ export class ArticleViewModel {
       this.error = `Request failed: ${e.message || e}`;
       console.error(`Request error: ${this.error}`);
     } finally {
+      httpRequest.destroy();
       this.isLoading = false;
     }
   }
